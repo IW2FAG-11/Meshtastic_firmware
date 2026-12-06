@@ -1565,7 +1565,12 @@ std::unique_ptr<GPS> GPS::createGps()
 
     GpioVirtPin *virtPin = new GpioVirtPin();
     new_gps->enablePin = virtPin; // Always at least populate a virtual pin
-    if (_en_gpio) {
+    #if defined(MESHLINK)
+    bool overrideGPSEnPin = true;
+    #else
+    bool overrideGPSEnPin = false;
+    #endif
+    if (_en_gpio || overrideGPSEnPin) {
         GpioPin *p = new GpioHwPin(_en_gpio);
 
         if (!GPS_EN_ACTIVE) { // Need to invert the pin before hardware
