@@ -241,7 +241,7 @@ build_epoch = int(current_date.timestamp())
 
 flags = [
         "-DAPP_VERSION=" + verObj["long"],
-        "-DAPP_VERSION_SHORT=" + verObj["short"],
+        "-DAPP_VERSION_SHORT=" + verObj["short"][:17],
         "-DAPP_ENV=" + env.get("PIOENV"),
         "-DAPP_REPO=" + repo_owner,
         "-DBUILD_EPOCH=" + str(build_epoch),
