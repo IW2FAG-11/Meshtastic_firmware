@@ -158,9 +158,11 @@ int32_t StatusLEDModule::runOnce()
     }
 
     // Override if disabled in config
+    #ifndef MESHLINK
     if (config.device.led_heartbeat_disabled) {
         CHARGE_LED_state = LED_STATE_OFF;
     }
+    #endif
 #ifdef Battery_LED_1
     bool chargeIndicatorLED1 = LED_STATE_OFF;
     bool chargeIndicatorLED2 = LED_STATE_OFF;
