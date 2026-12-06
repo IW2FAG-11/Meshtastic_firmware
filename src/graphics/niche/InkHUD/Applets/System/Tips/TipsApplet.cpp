@@ -77,7 +77,7 @@ void InkHUD::TipsApplet::onRender(bool full)
             drawBullet("- set timezone");
 
         cursorY += fontSmall.lineHeight() / 2;
-        drawBullet("More info at meshtastic.org");
+        drawBullet("More info at loraitalia.it");
 
         printAt(0, Y(1.0), "Press button to continue", LEFT, BOTTOM);
     } break;
@@ -220,7 +220,7 @@ void InkHUD::TipsApplet::renderWelcome()
     setFont(fontMedium);
     std::string title;
     if (width() >= 200) // Future proofing: hide if *tiny* display
-        title = "meshtastic.org";
+        title = "loraitalia.it";
     uint16_t titleW = getTextWidth(title);
 
     // Center the block
